@@ -1869,7 +1869,7 @@ public abstract class BaseLocation
         if (worldFlavor != null)
         {
             terminal.SetColor("gray");
-            terminal.WriteLine($"  {worldFlavor}");
+            UIHelper.WriteWrapped(terminal, worldFlavor, "  "); // 1.3.16: wrapped at 79 columns
         }
 
         // NPC overheard dialogue (20% chance)
@@ -1879,7 +1879,7 @@ public abstract class BaseLocation
             if (overheard != null)
             {
                 terminal.SetColor("dark_cyan");
-                terminal.WriteLine($"  {overheard}");
+                UIHelper.WriteWrapped(terminal, overheard, "  "); // 1.3.16: two long NPC names made it 94 columns
                 terminal.SetColor("white");
             }
         }
