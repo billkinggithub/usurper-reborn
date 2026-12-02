@@ -134,11 +134,29 @@ public class CombatWideLayoutTests
             foreach (string row in rows.Where(row => row[0] != '║'))
                 TextWidth.Width(row).Should().Be(60, $"the status frame must not move: [{row}]");
             foreach (string row in rows.Where(row => row[0] == '║'))
+            {
                 TextWidth.Width(row).Should().BeLessThanOrEqualTo(79, $"a status row must fit one terminal line: [{row}]");
+                row.TrimEnd().EndsWith("║").Should().BeTrue($"a status row must close its right border: [{row}]");
+            }
         }
         finally
         {
             GameConfig.Language = previous;
+        }
+    }
+
+    [Fact]
+    public void DungeonEntranceArt_CentersWideScriptTextInsideThePlaque()
+    {
+        string[] art = ANSIArt.DungeonEntranceFor("地 牢", "入此门者，须弃绝一切希望");
+        string text = string.Join("\n", art);
+        text.Should().Contain("地 牢").And.Contain("入此门者，须弃绝一切希望");
+        foreach (string line in art)
+        {
+            if (line == "[/]") continue;
+            string plain = Regex.Replace(line, @"\[/?[a-z_]+\]", "").Replace("[/]", "");
+            if (plain.Contains('║') || plain.Contains('╔') || plain.Contains('╚'))
+                TextWidth.Width(plain).Should().Be(78, $"the dungeon plaque keeps its width: [{plain}]");
         }
     }
 }

@@ -2209,6 +2209,8 @@ class EditorWindow:
         self.ttk = ttk
         self.messagebox = messagebox
         self.simpledialog = __import__("tkinter.simpledialog", fromlist=["simpledialog"])
+        from save_editor_lib.game_terms import GameTerms
+        self.terms = GameTerms("en")
         self.directory = directory
         self.saves: list[Path] = []
         self.save_path: Path | None = None
@@ -2630,6 +2632,10 @@ class EditorWindow:
 
     def field_text(self, leaf: Leaf) -> str:
         path = leaf.path
+        if (not leaf.is_container and len(path) >= 4
+                and path[:2] == ("player", "spells")
+                and isinstance(path[2], int) and isinstance(path[3], int)):
+            return self.terms.spell_row_label(self.player().get("class"), path[2], path[3])
         name = label_of(path)
         if leaf.is_container:
             return f"{name} (list)"
@@ -2644,6 +2650,9 @@ class EditorWindow:
         if not leaf.is_container and isinstance(value, str):
             if leaf.path[:-1] == ("storySystems", "dungeonPartyNPCIds"):
                 return f"{display_value(value)} ({self.npc_name_by_id(value)})"
+            if leaf.path[:-1] in (("player", "learnedAbilities"), ("player", "quickbar")):
+                name = self.terms.quickbar_name(self.player().get("class"), value)
+                return self.terms.note(display_value(value), name)
         return display_value(value)
 
     def describe(self, leaf: Leaf) -> str:
