@@ -31155,5 +31155,6 @@
  "home.child_action_surname": "更改姓氏",
  "home.child_new_surname_prompt": "新姓氏（按回车保留）：",
  "home.child_surname_all_prompt": "要给全部 {0} 个子女改姓为 {1} 吗？（Y/N）",
- "home.child_surname_taken": "  已经有人使用 {0} 这个姓氏；{1} 保留原姓氏。"
+ "home.child_surname_taken": "  已经有人使用 {0} 这个姓氏；{1} 保留原姓氏。",
+ "combat.deaths_this_playthrough_one": "（本局已死亡 1 次）"
 }

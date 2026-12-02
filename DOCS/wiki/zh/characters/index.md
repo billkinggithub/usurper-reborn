@@ -1,8 +1,9 @@
 ---
 title: 角色
 path: /wiki/zh/characters/
-checked: 1.3.15
+checked: 1.3.16
 sources: Scripts/Core/GameConfig.cs
+history: 1.3.16 | none
 history: 1.3.15 | none
 history: 1.3.14 | none
 history: 1.3.13 | none

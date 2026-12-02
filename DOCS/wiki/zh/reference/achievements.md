@@ -1,8 +1,9 @@
 ---
 title: 成就
 path: /wiki/zh/reference/achievements/
-checked: 1.3.15
+checked: 1.3.16
 sources: Scripts/Systems/AchievementSystem.cs
+history: 1.3.16 | none
 history: 1.3.15 | none
 history: 1.3.14 | none
 history: 1.3.5 | 学徒附魔师与附魔大师的描述说明了计入条件：在魔法商店为任意物品附魔，以及在那里施加 10 次附魔。

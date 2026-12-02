@@ -1,8 +1,9 @@
 ---
 title: 死亡与复活
 path: /wiki/zh/combat/death/
-checked: 1.3.15
+checked: 1.3.16
 sources: Scripts/Systems/CombatEngine.cs, Scripts/Core/Character.cs, Scripts/Core/GameConfig.cs, Scripts/Systems/FactionSystem.cs, Scripts/Systems/MentalSystem.cs, Scripts/Systems/GodBoonSystem.cs, Scripts/Systems/DifficultySystem.cs, Scripts/Systems/CharacterCreationSystem.cs, Scripts/Locations/TempleLocation.cs
+history: 1.3.16 | 首次死亡后，死亡菜单显示“本局已死亡 1 次”，而不是“1 deaths”。
 history: 1.3.15 | 死亡菜单会显示本局已经死亡的次数，没有上限：该菜单上的任何选项都不会抹除角色。
 history: 1.3.14 | none
 history: 1.3.13 | none
